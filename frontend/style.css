@@ -45,8 +45,8 @@
 
 
 body {
-  background: var(--bg-color);
-  color: var(--text-color);
+  background: var(--bg);
+  color: var(--text);
   font: var(--type-16)/1.4 var(--sans);
 }
 
