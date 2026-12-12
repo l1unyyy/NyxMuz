@@ -1,11 +1,292 @@
 :root {
-    --bg-color: #000;
-    --text-color: #fff;
-    --type-16: 400 16px/1.4 "Inter", sans-serif;
+  color-scheme: dark;
+  --bg: #000;
+  --text: #faf9fc;
+  --surface: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --surface-raised: color-mix(in srgb, var(--text) 9%, var(--bg));
+  --ink-secondary: color-mix(in srgb, var(--text) 75%, var(--bg));
+  --ink-quiet: color-mix(in srgb, var(--text) 58%, var(--bg));
+  --rule: color-mix(in srgb, var(--text) 12%, var(--bg));
+  --glass: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+  --signal: #5d9e81;
+  --signal-ink: #151904;
+  --on-light: #141416;
+  --paper: #faf9fc;
+  --album-deep: #19161e;
+  --album-ridge: #392f47;
+  --graph-pink: #ed72b8;
+  --graph-violet: #8052ea;
+  --owner-fill: #f3cf86;
+  --owner-ink: #432b09;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --edge: 16px;
+  --tap: 44px;
+  --radius-card: 32px;
+  --radius-thumb: 14px;
+  --radius-pill: 999px;
+  --type-12: .75rem;
+  --type-14: .875rem;
+  --type-16: 1rem;
+  --type-20: 1.25rem;
+  --type-28: 1.75rem;
+  --type-40: 2.5rem;
+  --type-56: 3.5rem;
+  --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --digits: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --veil: rgb(7 5 13 / 72%);
 }
+
+
+
 
 body {
   background: var(--bg-color);
   color: var(--text-color);
   font: var(--type-16)/1.4 var(--sans);
+}
+
+
+
+/* =========================================
+   TOPBAR — общая верхняя панель
+========================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    width: 100%;
+    height: 42px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   LEFT — навигация
+========================================= */
+
+.topbar__navigation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    height: 100%;
+    padding: 0 var(--space-3);
+
+    background: var(--surface-raised);
+    border-radius: var(--radius-thumb);
+
+    flex-shrink: 0;
+}
+
+.nav-button {
+    border: none;
+    background: transparent;
+
+    color: var(--ink-secondary);
+    font-family: var(--sans);
+    font-size: var(--type-12);
+
+    cursor: pointer;
+}
+
+.nav-divider {
+    color: var(--ink-quiet);
+    font-size: var(--type-16);
+    line-height: 1;
+}
+
+
+/* =========================================
+   CENTER — поисковая строка
+========================================= */
+
+.topbar__search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    flex: 1;
+    min-width: 0;
+
+    height: 100%;
+    padding: 0 var(--space-3);
+
+    background: var(--surface-raised);
+    border-radius: var(--radius-pill);
+}
+
+
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    color: var(--ink-secondary);
+}
+
+.search-icon svg {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+}
+
+.topbar__search input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: var(--type-12);
+}
+
+.topbar__search input::placeholder {
+    color: var(--ink-quiet);
+}
+
+.search-extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: var(--ink-secondary);
+    font-size: var(--type-20);
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   RIGHT — кнопки действий
+========================================= */
+
+.topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    height: 100%;
+    padding: 0 var(--space-2);
+
+    background: var(--surface-raised);
+    border-radius: var(--radius-thumb);
+
+    flex-shrink: 0;
+}
+
+/* Все элементы правой зоны на одной линии */
+.topbar__actions > * {
+    align-self: center;
+}
+
+
+.action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--ink-secondary);
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.action-button:hover {
+    background: transparent;
+    color: var(--text);
+}
+
+.action-button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   PROFILE — профиль пользователя
+========================================= */
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    height: 36px;
+    padding: 0 var(--space-2);
+
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: var(--radius-pill);
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-family: var(--sans);
+
+    cursor: pointer;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--signal);
+    color: var(--signal-ink);
+
+    font-size: var(--type-12);
+    font-weight: bold;
+    line-height: 1;
+}
+
+.profile-name {
+    font-family: var(--sans);
+    font-size: var(--type-12);
 }
