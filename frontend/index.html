@@ -8,10 +8,80 @@
 </head>
 <body>
 
-<!-- ================= TOPBAR ================= -->
-<header class="topbar">
 
-    <!-- Левая зона: навигация -->
+<div class="app-layout">
+
+    <!-- Боковая панель -->
+    <aside class="sidebar">
+
+        <button class="sidebar__logo" aria-label="Главная">
+            <span>Ｎ</span>
+        </button>
+
+        <div class="sidebar__navigation">
+
+            <button class="sidebar__button active" aria-label="Главная">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10.5L12 3l9 7.5"/>
+                    <path d="M5.5 9.5V21h13V9.5"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+            </button>
+
+            <button class="sidebar__button" aria-label="Поиск">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="6.8"/>
+                    <path d="M16 16l5 5"/>
+                </svg>
+            </button>
+
+            <button class="sidebar__button" aria-label="Библиотека">
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="3" width="16" height="18" rx="3"/>
+                    <path d="M9 7v10M12 7v10M15 7v10"/>
+                </svg>
+            </button>
+
+            <button class="sidebar__button" aria-label="Музыка">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 18V5l12-2v13"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <circle cx="18" cy="16" r="3"/>
+                </svg>
+            </button>
+
+            <button class="sidebar__button" aria-label="Избранное">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/>
+                </svg>
+            </button>
+
+            <button class="sidebar__button" aria-label="Радио">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 12a8 8 0 0 1 16 0"/>
+                    <path d="M7 12a5 5 0 0 1 10 0"/>
+                    <circle cx="12" cy="12" r="1"/>
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="sidebar__bottom">
+            <button class="sidebar__button" aria-label="Настройки">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.2l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.8-.2l-.2.1-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9"/>
+                </svg>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Основная часть -->
+    <main class="app-main">
+
+        <header class="topbar">
+            <!-- Левая зона: навигация -->
     <div class="topbar__navigation">
 
         <button class="nav-button">
@@ -114,11 +184,16 @@
         </button>
 
     </div>
+        </header>
 
-</header>
-<!-- ================= END TOPBAR ================= -->
+        <!-- Остальной контент -->
+        
+    </main>
 
-    
+</div>
+
+
+
 
 </body>
 </html>

@@ -15,7 +15,7 @@ window = QWebEngineView()
 
 window.setWindowTitle("NyxMuz")
 window.resize(1400,800)
-
+window.setFixedSize(1400, 800)
 
 window.load(QUrl.fromLocalFile(str(HTML_FILE)))
 
