@@ -8,7 +8,7 @@
   --ink-quiet: color-mix(in srgb, var(--text) 58%, var(--bg));
   --rule: color-mix(in srgb, var(--text) 12%, var(--bg));
   --glass: color-mix(in srgb, var(--surface-raised) 90%, transparent);
-  --signal: #5d9e81;
+  --signal: #5290ba;
   --signal-ink: #151904;
   --on-light: #141416;
   --paper: #faf9fc;
@@ -49,8 +49,8 @@ body {
     height: 100%;
     margin: 0;
     overflow: hidden;
-    background: var(--bg-color);
-    color: var(--text-color);
+    background: var(--bg);
+    color: var(--text);
     font: var(--type-16)/1.4 var(--sans);
 }
 
@@ -297,11 +297,13 @@ body {
 
 /* =========================================
    APP LAYOUT
+   (колонка: сверху app-body, снизу плеер)
 ========================================= */
 
 .app-layout {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-2);
 
     width: 100%;
@@ -311,11 +313,22 @@ body {
     box-sizing: border-box;
 }
 
+/* Верхняя часть: сайдбар + main в одну строку */
+.app-body {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-2);
+
+    flex: 1;
+    min-height: 0;
+}
+
 .app-main {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-width: 0;
+    min-height: 0;
 }
 
 
@@ -330,7 +343,6 @@ body {
     gap: var(--space-3);
 
     width: 56px;
-    height: 100%;
 
     padding: var(--space-3) 0;
 
@@ -460,4 +472,239 @@ body {
     align-items: center;
 
     margin-top: auto;
+}
+
+
+/* =========================================
+   PLAYER — нижний плеер
+========================================= */
+
+.player {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: var(--space-6);
+
+    height: 64px;
+    padding: 0 var(--space-4);
+
+    box-sizing: border-box;
+
+    background: var(--surface-raised);
+    border-radius: var(--radius-thumb);
+
+    flex-shrink: 0;
+}
+
+
+/* LEFT — обложка и название */
+
+.player__track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.player__cover {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        var(--album-ridge),
+        var(--graph-violet) 60%,
+        var(--graph-pink)
+    );
+}
+
+.player__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.player__artist {
+    color: var(--ink-secondary);
+    font-size: var(--type-12);
+}
+
+.player__title {
+    overflow: hidden;
+
+    color: var(--text);
+    font-size: var(--type-14);
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* CENTER — кнопки и прогресс */
+
+.player__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.player__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.player__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    width: 100%;
+}
+
+.player__time {
+    min-width: 40px;
+
+    color: var(--ink-secondary);
+    font-family: var(--digits);
+    font-size: var(--type-12);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+
+/* BUTTONS */
+
+.player__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--ink-secondary);
+
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.player__btn:hover {
+    color: var(--text);
+}
+
+.player__btn svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.player__btn svg.fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Кнопка пауза / плей */
+
+.player__btn--play {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: var(--paper);
+    color: var(--on-light);
+}
+
+.player__btn--play:hover {
+    color: var(--on-light);
+    transform: scale(1.08);
+}
+
+.player__btn--play svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* BARS — прогресс и громкость */
+
+.player__bar {
+    position: relative;
+
+    flex: 1;
+    height: 4px;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--rule);
+
+    cursor: pointer;
+}
+
+.player__bar-fill {
+    width: var(--value);
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--signal);
+}
+
+/* Кружок на конце полоски */
+
+.player__bar-fill::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: var(--value);
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--text);
+
+    transform: translate(-50%, -50%);
+}
+
+.player__bar--volume {
+    flex: none;
+    width: 94px;
+}
+
+.player__bar--volume .player__bar-fill {
+    background: var(--text);
+}
+
+
+/* RIGHT — очередь, лайк, громкость */
+
+.player__extra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
 }
