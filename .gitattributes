@@ -1,2 +1,13 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Python
+*.py text eol=lf
+
+# HTML и CSS
+*.html text eol=lf
+*.css text eol=lf
+
+# Pictures
+*.png binary
+*.jpg binary
