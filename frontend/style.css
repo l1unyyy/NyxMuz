@@ -708,3 +708,578 @@ body {
     justify-content: flex-end;
     gap: var(--space-4);
 }
+/* ========================================
+   NYX MUZ — HOME PAGE
+======================================== */
+
+.home-page {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 28px 34px 50px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #343943 transparent;
+}
+
+.home-page::-webkit-scrollbar {
+    width: 6px;
+}
+
+.home-page::-webkit-scrollbar-thumb {
+    background: #343943;
+    border-radius: 10px;
+}
+
+/* HERO */
+
+.home-hero {
+    position: relative;
+    min-height: 270px;
+    padding: 38px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(82,144,186,.25), transparent 45%),
+        linear-gradient(115deg, #171c24, #10141b 70%);
+    border: 1px solid rgba(255,255,255,.07);
+    box-sizing: border-box;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 470px;
+}
+
+.hero-label,
+.section-eyebrow {
+    display: block;
+    color: var(--signal);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-content h1 {
+    margin: 0;
+    font-size: clamp(30px, 3.5vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.hero-content p {
+    max-width: 380px;
+    margin: 15px 0 23px;
+    color: #9da6b2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hero-play,
+.hero-secondary {
+    height: 39px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.hero-play {
+    color: #07111a;
+    background: var(--signal);
+    border: none;
+}
+
+.hero-play:hover {
+    background: #70acd3;
+    transform: translateY(-2px);
+}
+
+.hero-play span {
+    margin-right: 7px;
+}
+
+.hero-secondary {
+    color: #e5e9ef;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.hero-secondary:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.hero-art {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+}
+
+.hero-disc {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #222c3b 0px,
+            #222c3b 3px,
+            #111923 4px,
+            #111923 7px
+        );
+    box-shadow: 0 15px 60px rgba(0,0,0,.5);
+}
+
+.hero-disc::after {
+    content: "";
+    position: absolute;
+    inset: 42%;
+    border-radius: 50%;
+    background: var(--signal);
+    border: 7px solid #182331;
+}
+
+.hero-orbit {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(82,144,186,.35);
+    border-radius: 50%;
+}
+
+.hero-art-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    transform: rotate(-12deg);
+    text-shadow: 0 3px 15px #000;
+}
+
+.hero-art-text span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #8eb9d8;
+}
+
+.hero-art-text strong {
+    display: block;
+    font-size: 31px;
+    line-height: .9;
+    letter-spacing: -1px;
+}
+
+.hero-art-text small {
+    display: block;
+    margin-top: 9px;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+/* SECTIONS */
+
+.music-section {
+    margin-top: 38px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 21px;
+    letter-spacing: -.5px;
+}
+
+.section-eyebrow {
+    margin-bottom: 6px;
+    font-size: 9px;
+}
+
+.section-more {
+    padding: 7px 0;
+    color: #8995a4;
+    font-size: 11px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.section-more:hover {
+    color: var(--signal);
+}
+
+.section-more span {
+    margin-left: 5px;
+}
+
+/* ALBUM GRID */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.media-card {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.album-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    transition: .25s ease;
+    box-shadow: inset 0 0 50px rgba(0,0,0,.15);
+}
+
+.album-art::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    top: 10%;
+    right: -15%;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 12px rgba(255,255,255,.035),
+        0 0 0 25px rgba(255,255,255,.025);
+}
+
+.album-art::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    top: 22%;
+    left: 18%;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    filter: blur(1px);
+}
+
+.media-card:hover .album-art {
+    transform: translateY(-5px);
+    filter: brightness(1.15);
+}
+
+.art-caption {
+    position: relative;
+    z-index: 2;
+    color: rgba(255,255,255,.9);
+    font-size: clamp(12px, 1.5vw, 19px);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -1px;
+}
+
+.art-number {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    z-index: 2;
+    color: rgba(255,255,255,.5);
+    font-size: 10px;
+}
+
+.art-one {
+    background: linear-gradient(140deg, #536d86, #172b40 60%, #090e17);
+}
+
+.art-two {
+    background: linear-gradient(145deg, #c15c38, #592d4c 60%, #15172d);
+}
+
+.art-three {
+    background: linear-gradient(140deg, #72a8bd, #263d66 60%, #12182f);
+}
+
+.art-four {
+    background: linear-gradient(140deg, #a5a9a8, #505d6b 55%, #202632);
+}
+
+.art-five {
+    background: linear-gradient(140deg, #d38b47, #803c3e 55%, #241b32);
+}
+
+.media-card h3 {
+    margin: 12px 0 4px;
+    overflow: hidden;
+    color: #edf0f5;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.media-card p {
+    margin: 0;
+    color: #8993a1;
+    font-size: 11px;
+}
+
+/* ARTISTS */
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.artist-card {
+    text-align: center;
+    cursor: pointer;
+}
+
+.artist-avatar {
+    width: min(100%, 125px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,.9);
+    font-size: 38px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    transition: .25s;
+    box-shadow: inset 0 0 30px rgba(0,0,0,.2);
+}
+
+.artist-card:hover .artist-avatar {
+    transform: scale(1.06);
+    border-color: var(--signal);
+}
+
+.artist-one {
+    background: linear-gradient(140deg, #607d91, #1c2938);
+}
+
+.artist-two {
+    background: linear-gradient(140deg, #bb765c, #482b3d);
+}
+
+.artist-three {
+    background: linear-gradient(140deg, #79a7b5, #30436c);
+}
+
+.artist-four {
+    background: linear-gradient(140deg, #a2a7ad, #414957);
+}
+
+.artist-five {
+    background: linear-gradient(140deg, #c28a4f, #653d47);
+}
+
+.artist-card h3 {
+    margin: 12px 0 4px;
+    color: #edf0f5;
+    font-size: 12px;
+}
+
+.artist-card p {
+    margin: 0;
+    color: #8993a1;
+    font-size: 10px;
+}
+
+/* TRACK LIST */
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.track-row {
+    min-height: 65px;
+    display: grid;
+    grid-template-columns: 30px 42px minmax(100px, 1fr) minmax(100px, 1fr) 45px 30px;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.055);
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.track-row:hover {
+    background: rgba(255,255,255,.045);
+}
+
+.track-index {
+    color: #697584;
+    font-size: 11px;
+    text-align: center;
+}
+
+.track-mini-cover {
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background-size: cover;
+}
+
+.track-info {
+    min-width: 0;
+}
+
+.track-info h3 {
+    margin: 0 0 5px;
+    color: #edf0f5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.track-info p {
+    margin: 0;
+    color: #87919f;
+    font-size: 10px;
+}
+
+.track-album {
+    overflow: hidden;
+    color: #8993a1;
+    font-size: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.track-duration {
+    color: #8993a1;
+    font-size: 10px;
+    text-align: right;
+}
+
+.track-add {
+    color: #8993a1;
+    font-size: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.track-add:hover {
+    color: var(--signal);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .home-page {
+        padding: 24px;
+    }
+
+    .media-grid,
+    .artists-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .media-card:nth-child(5),
+    .artist-card:nth-child(5) {
+        display: none;
+    }
+
+    .playlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .playlist-card:last-child {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .home-page {
+        padding: 16px;
+    }
+
+    .home-hero {
+        min-height: 260px;
+        padding: 25px;
+    }
+
+    .hero-art {
+        right: -120px;
+        opacity: .35;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .media-grid,
+    .artists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .media-card:nth-child(n+3),
+    .artist-card:nth-child(n+3) {
+        display: none;
+    }
+
+    .playlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .playlist-card:nth-child(n+2) {
+        display: none;
+    }
+
+    .track-row {
+        grid-template-columns: 22px 38px minmax(0, 1fr) 35px;
+        gap: 9px;
+    }
+
+    .track-mini-cover {
+        width: 38px;
+        height: 38px;
+    }
+
+    .track-album,
+    .track-add {
+        display: none;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+}
