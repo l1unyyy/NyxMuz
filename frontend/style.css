@@ -49,9 +49,9 @@ body {
     height: 100%;
     margin: 0;
     overflow: hidden;
-  background: var(--bg-color);
-  color: var(--text-color);
-  font: var(--type-16)/1.4 var(--sans);
+    background: var(--bg-color);
+    color: var(--text-color);
+    font: var(--type-16)/1.4 var(--sans);
 }
 
 
