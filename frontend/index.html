@@ -166,26 +166,31 @@
         </button>
 
         <!-- Уведомления -->
-        <button class="action-button" aria-label="Уведомления">
+        <div class="menu-wrap">
+<button class="action-button" data-menu="notifMenu" aria-label="Уведомления">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
                 <path d="M10 21h4"/>
             </svg>
         </button>
+<div class="menu" id="notifMenu" hidden><p class="menu-title">Уведомления</p><div class="menu-item">Добро пожаловать в Nyx Muz 🎧</div><div class="menu-item">Нажми ♥ у трека, чтобы добавить его в избранное</div></div></div>
 
 
         <!-- Профиль пользователя -->
-        <button class="profile-button">
+        <div class="menu-wrap">
+<button class="profile-button" data-menu="profileMenu">
 
             <span class="profile-avatar">L</span>
 
             <span class="profile-name">L1unyyy</span>
 
         </button>
+<div class="menu" id="profileMenu" hidden><button data-go="profile">Мой профиль</button><button data-go="favorites">Избранное</button><button data-go="settings">Настройки</button><button id="renameBtn">Сменить имя</button></div></div>
 
     </div>
         </header>
-        <div class="home-page">
+        <div class="home-page" id="view">
+<section class="page" id="page-home">
 
     <!-- Приветствие и главный баннер -->
     <section class="home-hero">
@@ -214,6 +219,8 @@
         </div>
     </section>
 
+    <section class="music-section">
+        <div class="section-heading"><div><span class="section-eyebrow">NEW RELEASES</span><h2>Новые релизы</h2></div></div>
         <div class="media-grid">
 
             <article class="media-card">
@@ -368,17 +375,24 @@
 
         </div>
     </section>
-
+</section>
+<section class="page" id="page-search" hidden></section>
+<section class="page" id="page-library" hidden></section>
+<section class="page" id="page-music" hidden></section>
+<section class="page" id="page-favorites" hidden></section>
+<section class="page" id="page-radio" hidden></section>
+<section class="page" id="page-settings" hidden></section>
+<section class="page" id="page-profile" hidden></section>
+<section class="page" id="page-artist" hidden></section>
     </div>
-        
     </main>
     </div> 
-    <!-- Нижний плеер (вставь после </main>, внутри .app-layout) -->
+    <!-- Нижний плеер -->
 <footer class="player">
 
     <!-- Левая часть: обложка и название -->
     <div class="player__track">
-        <img class="player__cover" src="image/cover.jpg" alt="" width="60" height="60">
+        <div class="player__cover"></div>
         <div class="player__info">
             <span class="player__artist">White Lies</span>
             <span class="player__title">Getting Even</span>
@@ -432,11 +446,13 @@
         </div>
     </div>
 
-    </footer>
+    <div class="queue" id="queuePanel" hidden></div>
+</footer>
 </div>
 
 
 
 
+<script src="script.js"></script>
 </body>
 </html>
